@@ -1,0 +1,148 @@
+/* style.css */
+/* --------------------------------------------------------------- */
+/* Global Styles */
+/* --------------------------------------------------------------- */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(225deg, #ff7e5f, #feb47b, #86a8e7, #91eae4);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.app-container {
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.title {
+  margin: 0 0 10px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.status {
+  margin-bottom: 15px;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------- */
+/* Board */
+/* --------------------------------------------------------------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 auto 20px;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1 / 1;
+  background: rgba(255,255,255,0.08);
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}
+
+.cell {
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.cell:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.05);
+}
+
+.cell.disabled {
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.cell.winning {
+  background: rgba(0, 255, 0, 0.4);
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 5px 2px rgba(0,255,0,0.5); }
+  50% { box-shadow: 0 0 15px 5px rgba(0,255,0,0.8); }
+  100% { box-shadow: 0 0 5px 2px rgba(0,255,0,0.5); }
+}
+
+/* --------------------------------------------------------------- */
+/* Reset Button */
+/* --------------------------------------------------------------- */
+.reset-btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.reset-btn:hover {
+  background: rgba(255,255,255,0.35);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------- */
+/* Responsive */
+/* --------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .title { font-size: 1.8rem; }
+  .cell { font-size: 2.5rem; }
+}
+
+/* --------------------------------------------------------------- */
+/* Confetti (simple) */
+/* --------------------------------------------------------------- */
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  /* background set dynamically via JS */
+  opacity: 0.9;
+  animation: confetti-fall 3s forwards;
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(800px) rotate(360deg); opacity: 0; }
+}
